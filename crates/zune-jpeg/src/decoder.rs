@@ -203,12 +203,9 @@ where
     ///
     /// # Errors
     /// See DecodeErrors for an explanation
-    pub fn decode(&mut self) -> Result<Vec<u8>, DecodeErrors> {
-        self.decode_headers()?;
-        let size = self.output_buffer_size().unwrap();
-        let mut out = vec![0; size];
-        self.decode_into(&mut out)?;
-        Ok(out)
+    pub fn decode(&mut self, buf: &mut [u8]) {
+        self.decode_headers().unwrap();
+        self.decode_into(buf).unwrap();
     }
 
     /// Create a new Decoder instance
